@@ -1022,11 +1022,22 @@ section {
   box-shadow: 0 6px 18px rgba(255, 210, 31, 0.32);
 }
 
+.pack-subtle {
+  background: #FAFAFC;
+  border-color: rgba(13, 13, 15, 0.12);
+}
+
+.pack-card .pill-subtle {
+  background: #ECECF2;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
 .pack-featured {
-  background: var(--black);
+  background: linear-gradient(165deg, #16161C 0%, #08080A 68%);
   color: var(--white);
-  border-color: rgba(255, 210, 31, 0.4);
-  box-shadow: 0 24px 60px rgba(8, 8, 10, 0.22);
+  border-color: rgba(255, 210, 31, 0.45);
+  box-shadow: 0 26px 64px rgba(8, 8, 10, 0.26);
 }
 
 .pack-featured .eur,
@@ -1886,17 +1897,9 @@ footer {
   letter-spacing: -0.01em;
 }
 
-.currency-rate-note {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
 @media (max-width: 640px) {
   .guide-currency-bar {
     gap: 10px 14px;
-  }
-  .currency-rate-note {
-    width: 100%;
   }
 }
 
