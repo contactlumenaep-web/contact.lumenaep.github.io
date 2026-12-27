@@ -26,7 +26,7 @@ for (var i = 0; i < buttons.length; i++) {
   var header = document.getElementById("site-header");
   var progressBar = document.querySelector(".progress");
   var navLinks = document.querySelectorAll(".nav-desktop a");
-  var sectionIds = ["guide", "packs", "etapes", "faq", "rdv", "contact"];
+  var sectionIds = ["guide", "packs", "etapes", "faq", "rdv"];
   var parallaxEls = document.querySelectorAll("[data-parallax]");
   var activeCurrency = "xof";
 
@@ -225,6 +225,11 @@ for (var i = 0; i < buttons.length; i++) {
 
     function applyCurrency(code) {
       activeCurrency = code;
+      var heroPrice = document.querySelector("[data-hero-price]");
+      if (heroPrice) {
+        var hp = heroPrice.getAttribute("data-hero-" + code);
+        if (hp) { heroPrice.textContent = hp; }
+      }
       for (var cb = 0; cb < currencyBlocks.length; cb++) {
         var block = currencyBlocks[cb];
         var priceEl = block.querySelector(".price");
@@ -275,6 +280,11 @@ for (var i = 0; i < buttons.length; i++) {
 
     var initActive = segmented.querySelector(".seg-btn.is-active");
     moveThumb(initActive);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        moveThumb(segmented.querySelector(".seg-btn.is-active"));
+      });
+    }
     window.addEventListener("resize", function () {
       moveThumb(segmented.querySelector(".seg-btn.is-active"));
     });
@@ -468,14 +478,19 @@ for (var i = 0; i < buttons.length; i++) {
       (function (card) {
         var lastX = 0, lastY = 0, lastT = 0;
         card.addEventListener("pointerenter", function (e) {
-          if (card.classList.contains("reveal")) { return; }
+          if (card.classList.contains("reveal") || card.querySelector(".origin-menu-wrap.is-open")) { return; }
           card.classList.add("tilt-card", "is-tilting");
           lastX = e.clientX;
           lastY = e.clientY;
           lastT = performance.now();
         });
         card.addEventListener("pointermove", function (e) {
-          if (card.classList.contains("reveal")) { return; }
+          if (card.classList.contains("reveal") || card.querySelector(".origin-menu-wrap.is-open")) {
+            card.classList.remove("is-tilting");
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+            return;
+          }
           var rect = card.getBoundingClientRect();
           var px = (e.clientX - rect.left) / rect.width;
           var py = (e.clientY - rect.top) / rect.height;
@@ -575,7 +590,7 @@ for (var i = 0; i < buttons.length; i++) {
       if (start === null) { start = t; }
       var k = Math.min(1, (t - start) / 950);
       var eased = 1 - Math.pow(1 - k, 3);
-      node.nodeValue = Math.round(target * eased).toLocaleString("fr-FR") + " ";
+      node.nodeValue = String(Math.round(target * eased)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ";
       if (k < 1) {
         window.requestAnimationFrame(step);
       } else {
