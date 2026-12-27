@@ -267,10 +267,26 @@
 
       <div class="pricing-grid" id="pricing-grid">
 
-        <!-- Pack 72 h -->
-        <article class="pack-card reveal">
+        <!-- Pack 72 h (Featured Dark Card) -->
+        <article class="pack-card pack-featured reveal">
           <div class="pack-top">
-            <span class="pack-kicker">Express</span>
+            <div class="card-head-row">
+              <span class="pack-kicker">Express</span>
+              <button class="liquid-heart liquid-heart-dark" type="button" data-fav="p72" aria-label="Ajouter le Pack 72 h aux favoris" aria-pressed="false">
+                <svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <defs>
+                    <clipPath id="heart-clip-p72">
+                      <path d="M12 20.6C12 20.6 3.5 15.1 3.5 8.9A4.9 4.9 0 0 1 12 5.6 4.9 4.9 0 0 1 20.5 8.9C20.5 15.1 12 20.6 12 20.6Z"/>
+                    </clipPath>
+                  </defs>
+                  <path class="heart-outline" d="M12 20.6C12 20.6 3.5 15.1 3.5 8.9A4.9 4.9 0 0 1 12 5.6 4.9 4.9 0 0 1 20.5 8.9C20.5 15.1 12 20.6 12 20.6Z"/>
+                  <g clip-path="url(#heart-clip-p72)">
+                    <rect class="heart-liquid" x="0" y="24" width="24" height="24"/>
+                  </g>
+                </svg>
+                <span class="heart-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </button>
+            </div>
             <h3>Pack 72 h</h3>
             <p class="pack-sub">Pour repartir sur de bonnes bases.</p>
           </div>
@@ -289,7 +305,7 @@
           </ul>
 
           <p class="pack-limit">1 série de retouches + questions par e-mail pendant 7 jours.</p>
-          <a class="btn btn-dark btn-block" data-pack="p72" href="mailto:contact.lumenaep@gmail.com">
+          <a class="btn btn-accent btn-block" data-pack="p72" href="mailto:contact.lumenaep@gmail.com">
             Choisir le pack 72 h
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -340,11 +356,27 @@
           </a>
         </article>
 
-        <!-- Pack Complet (Featured Flagship Card) -->
-        <article class="pack-card pack-featured reveal">
-          <span class="pill-badge pill-featured">Jusqu’au résultat</span>
+        <!-- Pack Complet -->
+        <article class="pack-card reveal">
+          <span class="pill-badge">Jusqu’au résultat</span>
           <div class="pack-top">
-            <span class="pack-kicker">Sérénité</span>
+            <div class="card-head-row">
+              <span class="pack-kicker">Sérénité</span>
+              <button class="liquid-heart" type="button" data-fav="pc" aria-label="Ajouter le Pack Complet aux favoris" aria-pressed="false">
+                <svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <defs>
+                    <clipPath id="heart-clip-pc">
+                      <path d="M12 20.6C12 20.6 3.5 15.1 3.5 8.9A4.9 4.9 0 0 1 12 5.6 4.9 4.9 0 0 1 20.5 8.9C20.5 15.1 12 20.6 12 20.6Z"/>
+                    </clipPath>
+                  </defs>
+                  <path class="heart-outline" d="M12 20.6C12 20.6 3.5 15.1 3.5 8.9A4.9 4.9 0 0 1 12 5.6 4.9 4.9 0 0 1 20.5 8.9C20.5 15.1 12 20.6 12 20.6Z"/>
+                  <g clip-path="url(#heart-clip-pc)">
+                    <rect class="heart-liquid" x="0" y="24" width="24" height="24"/>
+                  </g>
+                </svg>
+                <span class="heart-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </button>
+            </div>
             <h3>Pack Complet</h3>
             <p class="pack-sub">Suivi jusqu’à ton stage ou emploi.</p>
           </div>
@@ -363,7 +395,7 @@
           </ul>
 
           <p class="pack-limit">6 mois max (min. 8 candidatures / mois). Pas de garantie d’embauche, mais un vrai suivi.</p>
-          <a class="btn btn-accent btn-block" data-pack="pc" href="mailto:contact.lumenaep@gmail.com">
+          <a class="btn btn-dark btn-block" data-pack="pc" href="mailto:contact.lumenaep@gmail.com">
             Choisir le pack complet
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
