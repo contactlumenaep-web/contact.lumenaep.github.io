@@ -1318,6 +1318,53 @@ details[open] summary i::after {
   color: var(--black);
 }
 
+.icon-ig {
+  background: rgba(225, 48, 108, 0.12);
+  color: #C13584;
+}
+
+.icon-tt {
+  background: rgba(8, 8, 10, 0.08);
+  color: var(--black);
+}
+
+.contact-social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.contact-social {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 28px;
+}
+
+.contact-social .icon-circle {
+  flex: none;
+  margin-bottom: 0;
+}
+
+.social-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-social h3 {
+  margin-bottom: 4px;
+}
+
+.contact-social p {
+  margin: 0;
+}
+
+.contact-social .card-link {
+  flex: none;
+  white-space: nowrap;
+}
+
 .contact-card h3 {
   font-size: 22px;
   font-weight: 800;
@@ -1346,8 +1393,20 @@ details[open] summary i::after {
 }
 
 @media (max-width: 860px) {
-  .contact-grid {
+  .contact-grid,
+  .contact-social-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-social {
+    flex-wrap: wrap;
+    padding: 24px 22px;
+  }
+  .contact-social .card-link {
+    width: 100%;
+    padding-left: 72px;
   }
 }
 
